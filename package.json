@@ -1,0 +1,9 @@
+{
+  "name": "baki-1-1-online",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Baki 1:1 browser game with WebSocket multiplayer",
+  "scripts": {"start": "node server.js"},
+  "dependencies": {"ws": "^8.18.0"},
+  "engines": {"node": ">=20"}
+}

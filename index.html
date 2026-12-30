@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="az">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#101820">
+  <title>Bakı 1:1 — V21.2 Performance Fix</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="loading"><div class="loader"></div><b>BAKI 1:1</b><span>Şəhər hazırlanır...</span></div>
+  <canvas id="game"></canvas>
+  <div id="onlinePanel" aria-live="polite">
+    <input id="onlineName" maxlength="18" placeholder="Adın" value="Sürücü">
+    <button id="onlineJoin">ONLINE QOŞUL</button>
+    <span id="onlineStatus">OFFLINE</span>
+    <span id="onlineCount">0 oyunçu</span>
+  </div>
+  <section id="onlineChat" aria-label="Online çat">
+    <header><b>ONLINE ÇAT ▾</b><span id="chatState">Qoşulanda aktivdir</span></header>
+    <div id="chatMessages" aria-live="polite"><p class="chat-help">Dostlarınla burada yazışa bilərsən.</p></div>
+    <form id="chatForm"><input id="chatInput" maxlength="120" placeholder="Mesaj yaz..." autocomplete="off"><button type="submit">Göndər</button></form>
+  </section>
+  <div id="hud">
+    <div class="brand"><strong>BAKI <em>1:1</em></strong><small>V21.2 • PERFORMANCE FIX</small></div>
+    <div class="stats"><span id="speed">0</span><small>KM/H</small><span class="separator">•</span><span id="gear">N</span></div>
+    <div class="hud-buttons">
+      <button id="cameraBtn">KAMERA: ARXADAN</button>
+      <button id="resetBtn">YENİDƏN</button>
+      <button id="pauseBtn">PAUZA</button>
+      <button id="soundBtn">SƏS: AÇIQ</button>
+    </div>
+    <div id="actionBar"><button id="exitBtn">ENMƏK (E)</button><button id="talkBtn" hidden>DANIŞ (T)</button><button id="phoneBtn">TELEFON (P)</button></div>
+    <div id="talkBox" hidden><p id="talkText"></p><button data-ask="how">Necəsən?</button><button data-ask="way">Hədəf haradadır?</button><button data-ask="car">Maşınım hanı?</button><button data-ask="bye">Sağ ol</button></div>
+    <div id="phone" hidden><b id="phoneClock">12:00</b><p id="phoneScreen"></p><canvas id="phoneMap" width="240" height="240" hidden></canvas><img id="photoView" alt="Çəkilən şəkil" hidden><a id="photoLink" download="baki-foto.jpg" hidden>Şəkli yüklə</a><div id="phoneList"></div><div><button data-app="mission">Tapşırıq</button><button data-app="map">Xəritə</button><button data-app="jobs">İşlər</button><button data-app="taxi">Taksi</button><button data-app="camera">Kamera</button><button data-app="car">Maşını çağır</button><button data-app="repair">Təmir</button><button data-app="call">Dispetçerə zəng</button></div></div>
+    <div id="missionPanel">
+      <span class="panel-kicker">ÇATDIRILMA TAPŞIRIĞI</span>
+      <strong id="missionName">Heydər Əliyev Mərkəzi</strong>
+      <div class="mission-meta"><span>Məsafə: <b id="missionDistance">0 m</b></span><b id="missionReward">+250 ₼</b></div>
+    </div>
+    <div id="cashHud">BALANS <strong id="cash">0 ₼</strong></div>
+    <div id="fineHud">CƏRİMƏLƏR <strong id="fines">0 ₼</strong></div>
+    <div id="healthHud">SAĞLAMLIQ <strong id="healthValue">100%</strong></div>
+    <div id="timeHud"><span id="timeLabel">GÜNDÜZ</span> <strong id="timeOfDay">12:00</strong></div>
+    <div id="trafficHud">TRAFİK <strong id="trafficCount">0</strong> · PİYADA <strong id="pedCount">0</strong></div>
+    <div id="miniWrap"><span>MÖVQEYİM • CANLI XƏRİTƏ</span><canvas id="miniMap" width="180" height="180"></canvas><small id="playerCoords">X 0 m • Z 270 m</small></div>
+    <div id="hint">W/↑ QAZ • S/↓ ƏYLƏC • A/← SOL • D/→ SAĞ • C KAMERA • E EN/MİN / AVTOBUSA MİN • SPACE ƏL ƏYLƏCİ</div>
+  </div>
+  <div id="pauseOverlay">
+    <div class="pause-card">
+      <span class="panel-kicker">BAKI 1:1</span>
+      <h2>Oyun dayandırıldı</h2>
+      <p>Şəhər səni gözləyir.</p>
+      <button id="resumeBtn">OYUNA DAVAM ET</button>
+    </div>
+  </div>
+  <div id="mobileControls">
+    <div class="steer">
+      <button data-control="left" aria-label="Sola dön">◀<small>SOLA</small></button>
+      <button data-control="right" aria-label="Sağa dön">▶<small>SAĞA</small></button>
+    </div>
+    <div class="pedals">
+      <button data-control="brake" class="brake">ƏYLƏC<br><small>GERİ</small></button>
+      <button data-control="gas" class="gas">QAZ</button>
+      <button data-control="handbrake" class="handbrake">ƏL<br>ƏYLƏCİ</button><button data-control="sprint" class="sprint">QAÇ</button>
+    </div>
+  </div>
+  <div id="mapCredit">Map data © OpenStreetMap contributors · TerraPrinter</div>
+  <div id="toast"></div>
+  <script type="importmap">
+    {"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+  </script>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
